@@ -1,4 +1,21 @@
-﻿<!DOCTYPE html>
+﻿@using EcommerceRentTools.Data
+@using EcommerceRentTools.Models
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext RentalContext
+@inject UserManager<IdentityUser> LayoutUserManager
+@{
+    var activeRentalQuantity = 0;
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        var layoutUserId = LayoutUserManager.GetUserId(User);
+        activeRentalQuantity = await RentalContext.RentalRequests
+            .Where(request => request.UserId == layoutUserId &&
+                              (request.Status == RentalRequestStatus.Pending || request.Status == RentalRequestStatus.Approved))
+            .SumAsync(request => (int?)request.Quantity) ?? 0;
+    }
+}
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
@@ -37,7 +54,44 @@
         .catalog-section, .how-section { padding: 70px 5%; }
         .section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 28px; }
         .section-heading h2, .how-section h2 { font-size: 2rem; font-weight: 700; margin: 10px 0 0; }
-        .catalog-count { color: var(--rent-muted); }
+         .catalog-count { color: var(--rent-muted); }
+         .cart-link { align-items: center; display: inline-flex; gap: 6px; }
+         .cart-icon { font-size: 1.25rem; line-height: 1; }
+         .cart-badge { background: var(--rent-green); border-radius: 999px; color: #fff; font-size: .75rem; min-width: 22px; padding: 3px 6px; text-align: center; }
+         .cart-total { align-items: center; background: var(--rent-dark); border-radius: 12px; color: #fff; display: flex; justify-content: space-between; margin: 20px 0; padding: 18px 22px; }
+         .cart-total strong { color: #ffcf70; font-size: 1.35rem; }
+         .request-card div { display: flex; flex-direction: column; gap: 4px; }
+         .request-card-actions { align-items: flex-end; display: flex; flex-direction: column; gap: 10px; }
+         .cart-checkout { margin: 18px 0 35px; text-align: center; }
+         .cart-checkout .btn { background: var(--rent-green) !important; border-color: var(--rent-green) !important; border-radius: 8px; min-width: 240px; }
+         .cart-checkout .btn:hover { background: #095d57 !important; border-color: #095d57 !important; }
+         .cart-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 20px 0 35px; }
+         .cart-actions form { margin: 0; }
+         .cart-actions .btn { min-width: 230px; }
+         .cart-confirmation { border-left: 5px solid var(--rent-green); }
+         .rental-page { margin: 0 auto; max-width: 980px; padding: 45px 20px; }
+         .rental-layout { display: grid; gap: 24px; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .75fr); }
+         .rental-form-card, .rental-aside { background: #fff; border: 1px solid #e4ece9; border-radius: 14px; padding: 24px; }
+         .rental-form-card label { display: block; font-weight: 700; margin-top: 14px; }
+         .rental-submit { margin-top: 20px; width: 100%; }
+         .rental-price { color: var(--rent-green); font-size: 1.35rem; font-weight: 700; }
+         .rental-price small { color: var(--rent-muted); font-size: .9rem; font-weight: 400; }
+         .admin-rental-section { margin: 30px auto; max-width: 980px; }
+         .admin-rental-section h2 { align-items: center; display: flex; font-size: 1.35rem; gap: 10px; margin-bottom: 15px; }
+         .admin-rental-section h2 span { background: var(--rent-soft); border-radius: 999px; color: var(--rent-green); font-size: .85rem; padding: 4px 10px; }
+         .rental-admin-list { display: grid; gap: 14px; }
+         .rental-admin-card { background: #fff; border: 1px solid #dfeae6; border-radius: 14px; box-shadow: 0 5px 16px #183e3710; padding: 18px; }
+         .rental-admin-card.rental-overdue { border: 2px solid #dc3545; }
+         .rental-admin-main { align-items: center; display: flex; justify-content: space-between; gap: 12px; }
+         .rental-admin-main div { display: flex; flex-direction: column; gap: 4px; }
+         .rental-admin-main span { color: var(--rent-muted); }
+         .rental-details { display: flex; flex-wrap: wrap; gap: 18px; margin: 16px 0; }
+         .rental-details span { color: var(--rent-muted); display: flex; flex-direction: column; }
+         .rental-details b { color: var(--rent-dark); font-size: .8rem; }
+         .rental-actions form { display: flex; flex-wrap: wrap; gap: 8px; }
+         .overdue-warning { background: #fff0f1; border-radius: 8px; color: #b02a37; font-weight: 700; margin-top: 12px; padding: 10px; }
+         .catalog-heading-actions { align-items: center; display: flex; gap: 14px; }
+         .hero-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; }
         .tool-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
         .tool-card { background: #fff; border: 1px solid #e4ece9; border-radius: 15px; overflow: hidden; }
         .tool-image-wrap { background: #edf5f2; height: 205px; position: relative; }
@@ -46,15 +100,21 @@
         .tool-content h3 { font-size: 1.2rem; font-weight: 700; }
         .tool-content p { color: var(--rent-muted); line-height: 1.55; min-height: 65px; }
         .tool-footer { align-items: center; border-top: 1px solid #e4ece9; display: flex; justify-content: space-between; padding-top: 15px; }
+         .catalog-search { background: #fff; border: 1px solid #e4ece9; border-radius: 14px; margin-bottom: 28px; padding: 18px; }
+         .catalog-search label { display: block; font-weight: 700; margin-bottom: 8px; }
+         .catalog-search-controls { display: flex; gap: 10px; }
+         .catalog-search input { border: 1px solid #cbd9d5; border-radius: 8px; flex: 1; font-size: 1rem; min-height: 46px; padding: 10px 13px; }
         .btn-primary { background: var(--rent-green) !important; border-color: var(--rent-green) !important; }
         .btn-whatsapp { background: #d9f0e5; border-radius: 8px; color: #18734d; font-weight: 700; padding: 9px 12px; text-decoration: none; }
+         .tool-unavailable { background: #e5e9e7; color: #7a8581; cursor: not-allowed; opacity: .8; }
+         .reserved-label { color: var(--rent-green); font-weight: 700; }
         .how-section { background: var(--rent-dark); color: #fff; }
         .how-section .eyebrow { color: #ffb84d; }
         .steps { display: grid; gap: 35px; grid-template-columns: repeat(3, 1fr); margin: 40px auto 0; max-width: 900px; }
         .steps b { color: #ffb84d; font-size: 1.5rem; }
         .steps p { color: #b4c5c0; }
         .footer { background: #fff; border-top: 1px solid #e4ece9; padding: 25px 5%; }
-        @@media (max-width: 767px) { .hero-section { display: block; padding: 50px 24px 35px; } .hero-copy h1 { font-size: 2.7rem; } .hero-art { min-height: 220px; min-width: 0; } .hero-circle { height: 205px; width: 205px; } .hero-emoji { font-size: 6rem; } .hero-logo { max-height: 145px; max-width: 210px; } .section-heading { display: block; } .catalog-count { display: block; margin-top: 12px; } .steps { grid-template-columns: 1fr; } .nav-actions { align-items: flex-start; flex-direction: column; padding: 12px 0; } }
+         @@media (max-width: 767px) { .hero-section { display: block; padding: 50px 24px 35px; } .hero-copy h1 { font-size: 2.7rem; } .hero-art { min-height: 220px; min-width: 0; } .hero-circle { height: 205px; width: 205px; } .hero-emoji { font-size: 6rem; } .hero-logo { max-height: 145px; max-width: 210px; } .section-heading { display: block; } .catalog-heading-actions { align-items: flex-start; flex-direction: column; margin-top: 14px; } .catalog-heading-actions .btn { width: 100%; } .catalog-count { display: block; margin-top: 12px; } .hero-actions { align-items: stretch; flex-direction: column; } .hero-actions .btn { width: 100%; } .steps { grid-template-columns: 1fr; } .nav-actions { align-items: flex-start; flex-direction: column; padding: 12px 0; } }
     </style>
     <style>
         .catalog-page-header { background: var(--rent-soft); padding: 55px 7%; }
@@ -73,6 +133,7 @@
         .admin-form { font-size: 1.05rem; }
         .admin-form h1 { font-size: 2.3rem; }
         .admin-form label { font-size: 1.05rem; }
+         @@media (max-width: 767px) { .catalog-page-header { padding: 38px 20px; } .catalog-section { padding-left: 20px; padding-right: 20px; } .catalog-search-controls { align-items: stretch; flex-direction: column; } .catalog-search-controls .btn { min-height: 46px; width: 100%; } .tool-grid { grid-template-columns: 1fr; } .tool-image-wrap { height: 190px; } .tool-content { padding: 18px; } .tool-content p { min-height: auto; } .tool-footer { align-items: stretch; flex-direction: column; gap: 12px; } .tool-footer .btn, .tool-footer .btn-whatsapp { text-align: center; width: 100%; } .rental-page { padding: 28px 15px; } .rental-layout { grid-template-columns: 1fr; } .request-card-actions { align-items: stretch; margin-top: 12px; } .request-card-actions .btn { width: 100%; } .cart-total { gap: 12px; } .cart-actions { align-items: stretch; flex-direction: column; } .cart-actions form, .cart-actions .btn { width: 100%; } }
         .form-section { border: 1px solid #dfeae6; border-radius: 10px; margin: 25px 0; padding: 20px; }
         .form-section legend { color: var(--rent-dark); float: none; font-size: 1.25rem; font-weight: 700; margin: 0; padding: 0 8px; width: auto; }
         .form-section-help { color: var(--rent-muted); line-height: 1.5; margin: 5px 0 18px; }
@@ -106,6 +167,25 @@
             .nav-login, .nav-actions .btn { font-size: 1.05rem; padding: 12px 15px; text-align: left; width: 100%; }
         }
     </style>
+    <style>
+        .admin-header-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .statistics-cards { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin: 28px 0; }
+        .statistics-card { align-items: center; background: #fff; border: 1px solid #dfeae6; border-radius: 12px; display: flex; gap: 16px; padding: 24px; }
+        .statistics-card strong, .statistics-card span { display: block; }
+        .statistics-card strong { color: var(--rent-dark); font-size: 2.2rem; line-height: 1; }
+        .statistics-card div span { color: var(--rent-muted); font-size: 1rem; margin-top: 8px; }
+        .statistics-icon { align-items: center; background: var(--rent-soft); border-radius: 50%; color: var(--rent-green); display: flex !important; font-size: 1.8rem; height: 55px; justify-content: center; width: 55px; }
+        .statistics-panel { background: #fff; border: 1px solid #dfeae6; border-radius: 12px; padding: 28px; }
+        .statistics-panel h2 { font-size: 1.5rem; margin: 0; }
+        .statistics-panel p { color: var(--rent-muted); margin: 8px 0 25px; }
+        .daily-visits { display: grid; gap: 16px; }
+        .daily-row { align-items: center; display: grid; gap: 14px; grid-template-columns: 90px 1fr 35px; }
+        .daily-row > strong { font-size: .95rem; }
+        .daily-row > span { font-weight: 700; text-align: right; }
+        .daily-bar-background { background: #eaf4f1; border-radius: 10px; height: 18px; overflow: hidden; }
+        .daily-bar { background: var(--rent-green); border-radius: 10px; height: 100%; min-width: 3px; }
+        @@media (max-width: 767px) { .admin-header-actions { margin-top: 18px; width: 100%; } .admin-header-actions .btn { flex: 1; } .statistics-cards { grid-template-columns: 1fr; } .statistics-panel { padding: 20px 15px; } .daily-row { gap: 8px; grid-template-columns: 70px 1fr 25px; } }
+    </style>
 </head>
 <body>
     <header class="site-header">
@@ -124,10 +204,19 @@
                         <li class="nav-item">
                             <a class="nav-link main-nav-link catalog-link" asp-area="" asp-page="/Catalog">Catálogo</a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link main-nav-link cart-link" asp-page="/RentalCart"><span class="cart-icon" aria-hidden="true">🛒</span> Carrito <span class="cart-badge">@activeRentalQuantity</span></a>
+                            </li>
+                        }
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link main-nav-link admin-nav-link" asp-page="/Admin/Tools/Index">Administrar catálogo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link main-nav-link admin-nav-link" asp-page="/Admin/Rentals">Solicitudes</a>
                             </li>
                         }
                     </ul>

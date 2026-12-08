@@ -13,22 +13,39 @@
 <section class="catalog-section catalog-page-section" aria-labelledby="catalog-title">
     <div class="section-heading">
         <div><span class="eyebrow">HERRAMIENTAS DISPONIBLES</span><h2 id="catalog-title">Todo lo que necesitás</h2></div>
-        <span class="catalog-count">@Model.Tools.Count herramientas</span>
+        <div class="catalog-heading-actions">
+            <span class="catalog-count">@Model.Tools.Count herramientas</span>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-outline-success cart-link" asp-page="/RentalCart"><span class="cart-icon" aria-hidden="true">🛒</span> Carrito <span class="cart-badge">@Model.CartQuantity</span></a>
+            }
+            else
+            {
+                <a class="btn btn-outline-success" asp-page="/Account/Login" asp-route-returnUrl="/RentalCart">Iniciar sesión</a>
+            }
+        </div>
     </div>
+    <form method="get" class="catalog-search" role="search">
+        <label for="catalogSearch">Buscar por nombre</label>
+        <div class="catalog-search-controls">
+            <input id="catalogSearch" name="Search" value="@Model.Search" type="search" placeholder="Ej.: taladro, escalera..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            @if (!string.IsNullOrWhiteSpace(Model.Search)) { <a asp-page="/Catalog" class="btn btn-outline-secondary">Limpiar</a> }
+        </div>
+    </form>
 
     @if (Model.Tools.Count == 0)
     {
-        <div class="empty-state"><strong>Estamos preparando el catálogo.</strong><p>Pronto habrá herramientas disponibles para alquilar.</p></div>
+        <div class="empty-state"><strong>@(string.IsNullOrWhiteSpace(Model.Search) ? "Estamos preparando el catálogo." : "No encontramos esa herramienta.")</strong><p>@(string.IsNullOrWhiteSpace(Model.Search) ? "Pronto habrá herramientas disponibles para alquilar." : "Probá con otro nombre o limpiá la búsqueda.")</p></div>
     }
     else
     {
         <div class="tool-grid">
             @foreach (var tool in Model.Tools)
             {
-                var message = Uri.EscapeDataString($"Hola, estoy interesado en alquilar: {tool.Name}. Descripción: {tool.Description}. Precio: ${tool.PricePerDay:N0} por día. ¿Podrían indicarme disponibilidad?");
-                <article class="tool-card">
+                <article id="tool-@tool.Id" class="tool-card">
                     <div class="tool-image-wrap"><img src="@tool.ImageUrl" alt="Imagen de @tool.Name" class="tool-image" /><span class="stock-badge @(tool.IsAvailable ? "available" : "unavailable")">@(tool.IsAvailable ? $"{tool.Stock} disponibles" : "Sin stock")</span></div>
-                    <div class="tool-content"><h3>@tool.Name</h3><p>@tool.Description</p><div class="tool-footer"><strong>$@tool.PricePerDay.ToString("N0") <small>/ día</small></strong><a class="btn btn-whatsapp @(tool.IsAvailable ? "" : "disabled")" href="@(tool.IsAvailable ? $"https://wa.me/{Model.WhatsAppPhone}?text={message}" : "#")" target="_blank" rel="noopener" aria-label="Consultar @tool.Name por WhatsApp">Consultar <span>↗</span></a></div></div>
+                    <div class="tool-content"><h3>@tool.Name</h3><p>@tool.Description</p><div class="tool-footer"><strong>$@tool.PricePerDay.ToString("N0") <small>/ día</small></strong>@if (tool.IsAvailable) { if (User.Identity?.IsAuthenticated == true) { <a class="btn btn-whatsapp" asp-page="/RentalCart" asp-route-toolId="@tool.Id" aria-label="Solicitar alquiler de @tool.Name">Solicitar alquiler</a> } else { <a class="btn btn-whatsapp" asp-page="/Account/Login" asp-route-returnUrl="/RentalCart?toolId=@tool.Id" aria-label="Iniciar sesión para alquilar @tool.Name">Iniciar sesión para alquilar</a> } } else { <span class="btn btn-whatsapp disabled tool-unavailable" aria-disabled="true">Sin stock</span> }</div></div>
                 </article>
             }
         </div>

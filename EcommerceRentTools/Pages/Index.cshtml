@@ -9,7 +9,17 @@
         <span class="eyebrow">ALQUILER SIMPLE Y SEGURO</span>
         <h1>Las herramientas que necesitas, <em>cuando las necesitas.</em></h1>
         <p>Equipamiento confiable para tus proyectos. Elegí una herramienta y consultá su disponibilidad directamente por WhatsApp.</p>
-        <a class="btn btn-primary btn-lg" asp-page="/Catalog">Ver catálogo <span aria-hidden="true">→</span></a>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" asp-page="/Catalog">Ver catálogo <span aria-hidden="true">→</span></a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-outline-success btn-lg cart-link" asp-page="/RentalCart"><span class="cart-icon" aria-hidden="true">🛒</span> Carrito <span class="cart-badge">@Model.CartQuantity</span></a>
+            }
+            else
+            {
+                <a class="btn btn-outline-success btn-lg" asp-page="/Account/Login" asp-route-returnUrl="/RentalCart">Iniciar sesión para ver mis solicitudes</a>
+            }
+        </div>
     </div>
     <div class="hero-art"><div class="hero-circle"></div><img class="hero-logo" src="/imgs/logo.png?v=4" alt="Logo de RentTools" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" /><span id="logoFallback" class="hero-logo-fallback"><span>⌁</span>RentTools</span><span class="hero-badge">+ herramientas<br />listas para vos</span></div>
 </section>

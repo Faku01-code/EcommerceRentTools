@@ -1,0 +1,15 @@
+@page
+@model EcommerceRentTools.Pages.Admin.RentalsModel
+@using EcommerceRentTools.Models
+@{ ViewData["Title"] = "Solicitudes de alquiler"; }
+<div class="admin-header"><div><span class="eyebrow">PANEL ADMINISTRADOR</span><h1>Solicitudes de alquiler</h1><p>Revisá las solicitudes y controlá el stock.</p></div><a asp-page="/Admin/Tools/Index" class="btn btn-light">Volver</a></div>
+@if (TempData["Success"] is string message) { <div class="alert alert-success">@message</div> } @if (Model.ErrorMessage is not null) { <div class="alert alert-danger">@Model.ErrorMessage</div> }
+@if (TempData["CartError"] is string error) { <div class="alert alert-danger">@error</div> }
+@if (Model.Requests.Count == 0) { <div class="empty-state"><strong>No hay solicitudes.</strong></div> }
+else
+{
+    <section class="admin-rental-section"><h2>⏳ Pendientes de revisar <span>@Model.Pending.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Pending) { <partial name="_RentalCard" model="request" /> }</div></section>
+    <section class="admin-rental-section"><h2>✅ Aceptadas / por devolver <span>@Model.Accepted.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Accepted) { <partial name="_RentalCard" model="request" /> }</div></section>
+    <section class="admin-rental-section"><h2>📦 Devueltas <span>@Model.Returned.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Returned) { <partial name="_RentalCard" model="request" /> }</div></section>
+    <section class="admin-rental-section"><h2>❌ Canceladas <span>@Model.Cancelled.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Cancelled) { <partial name="_RentalCard" model="request" /> }</div></section>
+}

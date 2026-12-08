@@ -1,4 +1,5 @@
 using EcommerceRentTools.Data;
+using EcommerceRentTools.Infrastructure;
 using EcommerceRentTools.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -52,6 +53,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
+app.UseMiddleware<VisitTrackingMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();

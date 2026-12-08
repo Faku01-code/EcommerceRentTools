@@ -1,0 +1,9 @@
+@page
+@model EcommerceRentTools.Pages.Admin.StatisticsModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{ ViewData["Title"] = "Estadísticas"; }
+
+<div class="admin-header"><div><span class="eyebrow">PANEL ADMINISTRADOR</span><h1>Estadísticas de visitas</h1><p>Conocé cómo están usando los clientes tu página y catálogo.</p></div><a asp-page="/Admin/Tools/Index" class="btn btn-light btn-lg">← Volver a herramientas</a></div>
+<div class="admin-help"><strong>Información aproximada</strong><span>Las visitas se cuentan una vez cada 30 minutos por visitante.</span><span>No guardamos nombres, correos ni direcciones IP.</span></div>
+<div class="statistics-cards"><div class="statistics-card"><span class="statistics-icon">◎</span><div><strong>@Model.TotalVisits</strong><span>Visitas totales</span></div></div><div class="statistics-card"><span class="statistics-icon">♙</span><div><strong>@Model.DifferentVisitors</strong><span>Personas diferentes</span></div></div><div class="statistics-card"><span class="statistics-icon">▣</span><div><strong>@Model.TodayVisits</strong><span>Visitas de hoy</span></div></div></div>
+<section class="statistics-panel"><div class="statistics-panel-heading"><div><h2>Visitas de los últimos 7 días</h2><p>Cantidad aproximada de visitas registradas por día.</p></div></div><div class="daily-visits">@foreach (var day in Model.LastSevenDays) { var width = Model.LastSevenDays.Max(item => item.Visits) == 0 ? 0 : day.Visits * 100 / Model.LastSevenDays.Max(item => item.Visits); <div class="daily-row"><strong>@day.DisplayDate</strong><div class="daily-bar-background"><div class="daily-bar" style="width: @width%" aria-label="@day.Visits visitas"></div></div><span>@day.Visits</span></div>}</div></section>
