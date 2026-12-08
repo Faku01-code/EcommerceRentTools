@@ -1,19 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - EcommerceRentTools</title>
+    <title>@ViewData["Title"] - RentTools</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/EcommerceRentTools.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">EcommerceRentTools</a>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-sm">
+            <div class="container nav-inner">
+                <a class="navbar-brand brand" asp-area="" asp-page="/Index"><span class="brand-mark">⌁</span> Rent<span>Tools</span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -21,12 +21,13 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-page="/Index">Catálogo</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link" href="/#como-funciona">Cómo funciona</a>
                         </li>
                     </ul>
+                    <div class="nav-actions">@if (User.Identity?.IsAuthenticated == true) { <a class="nav-login" asp-page="/Account/Logout">Cerrar sesión</a> } else { <a class="nav-login" asp-page="/Account/Login">Iniciar sesión</a><a class="btn btn-dark btn-sm" asp-page="/Account/Register">Crear cuenta</a> }</div>
                 </div>
             </div>
         </nav>
@@ -37,9 +38,9 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer text-muted">
         <div class="container">
-            &copy; 2026 - EcommerceRentTools - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2026 RentTools · Alquiler de herramientas
         </div>
     </footer>
 

@@ -1,0 +1,5 @@
+@page
+@model EcommerceRentTools.Pages.Account.RegisterModel
+@{ ViewData["Title"] = "Crear cuenta"; }
+<div class="auth-shell"><div class="auth-card"><span class="eyebrow">EMPEZÁ HOY</span><h1>Crear cuenta</h1><p>Registrate para alquilar herramientas de forma simple.</p><form method="post"><div asp-validation-summary="ModelOnly" class="text-danger"></div><label asp-for="Input.Email"></label><input asp-for="Input.Email" class="form-control" autocomplete="email" /><span asp-validation-for="Input.Email" class="text-danger"></span><label asp-for="Input.Password"></label><input asp-for="Input.Password" class="form-control" autocomplete="new-password" /><span asp-validation-for="Input.Password" class="text-danger"></span><label asp-for="Input.ConfirmPassword"></label><input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span><button class="btn btn-primary w-100 mt-3">Crear cuenta</button></form><p class="auth-foot">¿Ya tenés cuenta? <a asp-page="/Account/Login">Iniciá sesión</a></p></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

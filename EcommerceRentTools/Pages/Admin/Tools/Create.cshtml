@@ -1,0 +1,6 @@
+@page
+@model EcommerceRentTools.Pages.Admin.Tools.CreateModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{ ViewData["Title"] = "Agregar herramienta"; }
+<div class="admin-form"><a asp-page="Index" class="back-link">← Volver al panel</a><h1>Agregar herramienta</h1><p>Completá los datos que verá el cliente en el catálogo.</p><form method="post" enctype="multipart/form-data"><partial name="_ToolForm" model="Model" /><button class="btn btn-primary">Guardar herramienta</button></form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

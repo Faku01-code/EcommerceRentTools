@@ -1,10 +1,36 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Alquiler de herramientas";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero-section">
+    <div class="hero-copy">
+        <span class="eyebrow">ALQUILER SIMPLE Y SEGURO</span>
+        <h1>Las herramientas que necesitas, <em>cuando las necesitas.</em></h1>
+        <p>Equipamiento confiable para tus proyectos. Elegí una herramienta y consultá su disponibilidad directamente por WhatsApp.</p>
+        <a class="btn btn-primary btn-lg" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="hero-circle"></div><span class="hero-emoji">🛠️</span><span class="hero-badge">+ herramientas<br />listas para vos</span></div>
+</section>
+
+<section id="catalogo" class="catalog-section">
+    <div class="section-heading">
+        <div><span class="eyebrow">NUESTRO CATÁLOGO</span><h2>Elegí tu próxima herramienta</h2></div>
+        <span class="catalog-count">@Model.Tools.Count herramientas disponibles</span>
+    </div>
+    <div class="tool-grid">
+        @foreach (var tool in Model.Tools)
+        {
+            var message = Uri.EscapeDataString($"Hola, estoy interesado en alquilar: {tool.Name}. Descripción: {tool.Description}. Precio: ${tool.PricePerDay:N0} por día. ¿Podrían indicarme disponibilidad?");
+            <article class="tool-card">
+                <div class="tool-image-wrap"><img src="@tool.ImageUrl" alt="Imagen de @tool.Name" class="tool-image" /><span class="stock-badge @(tool.IsAvailable ? "available" : "unavailable")">@(tool.IsAvailable ? $"{tool.Stock} disponibles" : "Sin stock")</span></div>
+                <div class="tool-content"><h3>@tool.Name</h3><p>@tool.Description</p><div class="tool-footer"><strong>$@tool.PricePerDay.ToString("N0") <small>/ día</small></strong><a class="btn btn-whatsapp @(tool.IsAvailable ? "" : "disabled")" href="@(tool.IsAvailable ? $"https://wa.me/{Model.WhatsAppPhone}?text={message}" : "#")" target="_blank" rel="noopener" aria-label="Consultar @tool.Name por WhatsApp">WhatsApp <span>↗</span></a></div></div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="how-section"><span class="eyebrow">ASÍ DE FÁCIL</span><h2>Alquilá en 3 pasos</h2><div class="steps"><div><b>01</b><h3>Elegí</h3><p>Encontrá la herramienta ideal en nuestro catálogo.</p></div><div><b>02</b><h3>Consultá</h3><p>Escribinos por WhatsApp para confirmar disponibilidad.</p></div><div><b>03</b><h3>Usá</h3><p>Retirá tu herramienta y empezá tu proyecto.</p></div></div></section>
+</div>
 </div>

@@ -1,0 +1,5 @@
+@page
+@model EcommerceRentTools.Pages.Admin.Tools.DeleteModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
+@{ ViewData["Title"] = "Eliminar herramienta"; }
+<div class="admin-form"><a asp-page="Index" class="back-link">← Volver al panel</a><h1>Eliminar herramienta</h1><p>¿Confirmás que querés eliminar <strong>@Model.Tool?.Name</strong>? Esta acción no se puede deshacer.</p><form method="post"><input type="hidden" asp-for="Id" /><button class="btn btn-danger">Sí, eliminar</button> <a class="btn btn-light" asp-page="Index">Cancelar</a></form></div>
