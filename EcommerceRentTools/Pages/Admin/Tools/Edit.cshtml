@@ -2,5 +2,5 @@
 @model EcommerceRentTools.Pages.Admin.Tools.EditModel
 @attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
 @{ ViewData["Title"] = "Editar herramienta"; }
-<div class="admin-form"><a asp-page="Index" class="back-link">← Volver al panel</a><h1>Editar herramienta</h1><p>Actualizá la información y disponibilidad.</p><form method="post" enctype="multipart/form-data"><input type="hidden" asp-for="Input.Id" /><partial name="_ToolForm" model="Model" /><button class="btn btn-primary">Guardar cambios</button></form></div>
+<div class="admin-form"><a asp-page="Index" class="back-link">← Volver al panel</a><span class="eyebrow">ACTUALIZAR INFORMACIÓN</span><h1>Editar herramienta</h1><p>Modificá los datos que necesitan ver tus clientes. Si no elegís una imagen nueva, se conservará la actual.</p><form method="post" enctype="multipart/form-data"><input type="hidden" asp-for="Input.Id" /><partial name="_ToolForm" model="Model" /><div class="form-actions"><button class="btn btn-primary btn-lg">Guardar cambios</button><a class="btn btn-light btn-lg" asp-page="Index">Cancelar</a></div></form></div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

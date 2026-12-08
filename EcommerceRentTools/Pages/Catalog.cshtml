@@ -1,0 +1,36 @@
+@page
+@model EcommerceRentTools.Pages.CatalogModel
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+<section class="catalog-page-header">
+    <span class="eyebrow">NUESTRO CATÁLOGO</span>
+    <h1>Elegí la herramienta para tu proyecto</h1>
+    <p>Revisá las herramientas disponibles y consultá el alquiler por WhatsApp. Te ayudamos a elegir la opción correcta.</p>
+</section>
+
+<section class="catalog-section catalog-page-section" aria-labelledby="catalog-title">
+    <div class="section-heading">
+        <div><span class="eyebrow">HERRAMIENTAS DISPONIBLES</span><h2 id="catalog-title">Todo lo que necesitás</h2></div>
+        <span class="catalog-count">@Model.Tools.Count herramientas</span>
+    </div>
+
+    @if (Model.Tools.Count == 0)
+    {
+        <div class="empty-state"><strong>Estamos preparando el catálogo.</strong><p>Pronto habrá herramientas disponibles para alquilar.</p></div>
+    }
+    else
+    {
+        <div class="tool-grid">
+            @foreach (var tool in Model.Tools)
+            {
+                var message = Uri.EscapeDataString($"Hola, estoy interesado en alquilar: {tool.Name}. Descripción: {tool.Description}. Precio: ${tool.PricePerDay:N0} por día. ¿Podrían indicarme disponibilidad?");
+                <article class="tool-card">
+                    <div class="tool-image-wrap"><img src="@tool.ImageUrl" alt="Imagen de @tool.Name" class="tool-image" /><span class="stock-badge @(tool.IsAvailable ? "available" : "unavailable")">@(tool.IsAvailable ? $"{tool.Stock} disponibles" : "Sin stock")</span></div>
+                    <div class="tool-content"><h3>@tool.Name</h3><p>@tool.Description</p><div class="tool-footer"><strong>$@tool.PricePerDay.ToString("N0") <small>/ día</small></strong><a class="btn btn-whatsapp @(tool.IsAvailable ? "" : "disabled")" href="@(tool.IsAvailable ? $"https://wa.me/{Model.WhatsAppPhone}?text={message}" : "#")" target="_blank" rel="noopener" aria-label="Consultar @tool.Name por WhatsApp">Consultar <span>↗</span></a></div></div>
+                </article>
+            }
+        </div>
+    }
+</section>
