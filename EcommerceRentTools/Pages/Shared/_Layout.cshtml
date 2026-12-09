@@ -7,8 +7,6 @@
 @{
     var activeRentalQuantity = 0;
     var pendingAdminRequests = 0;
-    var localTime = DateTime.Now;
-    var localIsOpen = localTime.DayOfWeek != DayOfWeek.Sunday && localTime.TimeOfDay >= TimeSpan.FromHours(8) && localTime.TimeOfDay < TimeSpan.FromHours(20);
     if (User.Identity?.IsAuthenticated == true)
     {
         var layoutUserId = LayoutUserManager.GetUserId(User);
@@ -208,11 +206,6 @@
                     <ul class="navbar-nav flex-grow-0">
                         <li class="nav-item">
                             <a class="nav-link main-nav-link how-link" href="/#como-funciona">Cómo funciona</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link main-nav-link opening-hours-nav-link @(localIsOpen ? "is-open" : "is-closed")" href="/#horarios" title="@(localIsOpen ? "El local está abierto" : "El local está cerrado")">
-                                <span class="nav-status-dot" aria-hidden="true"></span> Horarios <span class="nav-status-label">@(localIsOpen ? "Abierto" : "Cerrado")</span>
-                            </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link main-nav-link catalog-link" asp-area="" asp-page="/Catalog">Catálogo</a>
