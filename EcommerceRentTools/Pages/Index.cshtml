@@ -24,4 +24,23 @@
     <div class="hero-art"><div class="hero-circle"></div><img class="hero-logo" src="/imgs/logo.png?v=4" alt="Logo de RentTools" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" /><span id="logoFallback" class="hero-logo-fallback"><span>⌁</span>RentTools</span><span class="hero-badge">+ herramientas<br />listas para vos</span></div>
 </section>
 
+<section class="opening-hours" aria-labelledby="opening-hours-title">
+    <div class="opening-hours-heading">
+        <span class="opening-hours-icon" aria-hidden="true">◷</span>
+        <div>
+            <span class="eyebrow">ATENCIÓN EN LOCAL</span>
+            <h2 id="opening-hours-title">Horarios de atención</h2>
+        </div>
+    </div>
+    <div class="opening-hours-status @(Model.IsOpenNow ? "is-open" : "is-closed")" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <strong>@(Model.IsOpenNow ? "Abierto ahora" : "Cerrado ahora")</strong>
+        <span>@Model.OpeningStatusMessage</span>
+    </div>
+    <div class="opening-hours-schedule">
+        <span><strong>Lunes a sábados</strong> 08:00 a 20:00</span>
+        <span><strong>Domingos</strong> Cerrado</span>
+    </div>
+</section>
+
 <section id="como-funciona" class="how-section"><span class="eyebrow">ASÍ DE FÁCIL</span><h2>Alquilá en 3 pasos</h2><div class="steps"><div><b>01</b><h3>Elegí</h3><p>Encontrá la herramienta ideal en nuestro catálogo.</p></div><div><b>02</b><h3>Consultá</h3><p>Escribinos por WhatsApp para confirmar disponibilidad.</p></div><div><b>03</b><h3>Usá</h3><p>Retirá tu herramienta y empezá tu proyecto.</p></div></div></section>
