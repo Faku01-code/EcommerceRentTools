@@ -9,7 +9,8 @@
 else
 {
     <section class="admin-rental-section"><h2>⏳ Pendientes de revisar <span>@Model.Pending.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Pending) { <partial name="_RentalCard" model="request" /> }</div></section>
-    <section class="admin-rental-section"><h2>✅ Aceptadas / por devolver <span>@Model.Accepted.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Accepted) { <partial name="_RentalCard" model="request" /> }</div></section>
+    <section class="admin-rental-section"><h2>✅ Aceptadas <span>@Model.Accepted.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Accepted) { <partial name="_RentalCard" model="request" /> }</div></section>
+    <section class="admin-rental-section"><h2>📅 Por devolver <span>@Model.ToReturn.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.ToReturn) { <partial name="_RentalCard" model="request" /> }</div></section>
     <section class="admin-rental-section"><h2>📦 Devueltas <span>@Model.Returned.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Returned) { <partial name="_RentalCard" model="request" /> }</div></section>
     <section class="admin-rental-section"><h2>❌ Canceladas <span>@Model.Cancelled.Count()</span></h2><div class="rental-admin-list">@foreach (var request in Model.Cancelled) { <partial name="_RentalCard" model="request" /> }</div></section>
 }

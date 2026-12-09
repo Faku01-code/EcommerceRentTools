@@ -6,6 +6,7 @@
 @inject UserManager<IdentityUser> LayoutUserManager
 @{
     var activeRentalQuantity = 0;
+    var pendingAdminRequests = 0;
     if (User.Identity?.IsAuthenticated == true)
     {
         var layoutUserId = LayoutUserManager.GetUserId(User);
@@ -13,6 +14,11 @@
             .Where(request => request.UserId == layoutUserId &&
                               (request.Status == RentalRequestStatus.Pending || request.Status == RentalRequestStatus.Approved))
             .SumAsync(request => (int?)request.Quantity) ?? 0;
+        if (User.IsInRole("Admin"))
+        {
+            pendingAdminRequests = await RentalContext.RentalRequests
+                .CountAsync(request => request.Status == RentalRequestStatus.Pending);
+        }
     }
 }
 <!DOCTYPE html>
@@ -216,7 +222,7 @@
                                 <a class="nav-link main-nav-link admin-nav-link" asp-page="/Admin/Tools/Index">Administrar catálogo</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link main-nav-link admin-nav-link" asp-page="/Admin/Rentals">Solicitudes</a>
+                                <a class="nav-link main-nav-link admin-nav-link cart-link" asp-page="/Admin/Rentals">Solicitudes <span class="cart-badge">@pendingAdminRequests</span></a>
                             </li>
                         }
                     </ul>

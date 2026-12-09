@@ -24,12 +24,34 @@ public static class SeedData
         }
 
         const string adminEmail = "admin@renttools.local";
+        const string adminPassword = "Admin123!";
+        const string adminFirstName = "Administrador";
+        const string adminLastName = "RentTools";
+        const string adminPhone = "095678398";
         var admin = await userManager.FindByEmailAsync(adminEmail);
         if (admin is null)
         {
             admin = new IdentityUser { UserName = adminEmail, Email = adminEmail, EmailConfirmed = true };
-            await userManager.CreateAsync(admin, "Admin123!");
+            var result = await userManager.CreateAsync(admin, adminPassword);
+            if (!result.Succeeded)
+                throw new InvalidOperationException(string.Join("; ", result.Errors.Select(error => error.Description)));
+        }
+
+        if (!await userManager.IsInRoleAsync(admin, "Admin"))
             await userManager.AddToRoleAsync(admin, "Admin");
+
+        if (admin.PhoneNumber != adminPhone)
+        {
+            admin.PhoneNumber = adminPhone;
+            admin.PhoneNumberConfirmed = true;
+            await userManager.UpdateAsync(admin);
+        }
+
+        var adminProfile = await context.UserProfiles.FirstOrDefaultAsync(profile => profile.UserId == admin.Id);
+        if (adminProfile is null)
+        {
+            context.UserProfiles.Add(new UserProfile { UserId = admin.Id, FirstName = adminFirstName, LastName = adminLastName, PhoneNumber = adminPhone });
+            await context.SaveChangesAsync();
         }
 
         if (!await context.Tools.AnyAsync())

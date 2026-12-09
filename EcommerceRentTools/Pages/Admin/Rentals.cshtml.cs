@@ -13,7 +13,8 @@ public class RentalsModel(ApplicationDbContext context) : PageModel
     public IReadOnlyList<RentalRequest> Requests { get; private set; } = [];
     public string? ErrorMessage { get; private set; }
     public IEnumerable<RentalRequest> Pending => Requests.Where(r => r.Status == RentalRequestStatus.Pending);
-    public IEnumerable<RentalRequest> Accepted => Requests.Where(r => r.Status == RentalRequestStatus.Approved);
+    public IEnumerable<RentalRequest> Accepted => Requests.Where(r => r.Status == RentalRequestStatus.Approved && r.ReturnAt.Date > DateTime.Today);
+    public IEnumerable<RentalRequest> ToReturn => Requests.Where(r => r.Status == RentalRequestStatus.Approved && r.ReturnAt.Date <= DateTime.Today);
     public IEnumerable<RentalRequest> Returned => Requests.Where(r => r.Status == RentalRequestStatus.Returned);
     public IEnumerable<RentalRequest> Cancelled => Requests.Where(r => r.Status == RentalRequestStatus.Cancelled);
     public async Task OnGetAsync() => await LoadRequestsAsync();
