@@ -1,7 +1,16 @@
 @model EcommerceRentTools.Models.RentalRequest
-@{ var overdue = Model.Status == EcommerceRentTools.Models.RentalRequestStatus.Approved && Model.ReturnAt.Date < DateTime.Today; }
+@{ var overdue = Model.Status == EcommerceRentTools.Models.RentalRequestStatus.Approved && Model.ReturnAt.Date < DateTime.Today;
+   var statusLabel = Model.Status switch
+   {
+       EcommerceRentTools.Models.RentalRequestStatus.Pending => "Pendiente",
+       EcommerceRentTools.Models.RentalRequestStatus.Approved => "Aprobada",
+       EcommerceRentTools.Models.RentalRequestStatus.Rejected => "Rechazada",
+       EcommerceRentTools.Models.RentalRequestStatus.Cancelled => "Cancelada",
+       EcommerceRentTools.Models.RentalRequestStatus.Returned => "Devuelta",
+       _ => Model.Status.ToString()
+   }; }
 <article class="rental-admin-card @(overdue ? "rental-overdue" : "")">
-    <div class="rental-admin-main"><div><strong>@Model.Tool.Name</strong><span>Usuario: @Model.User.Email</span>@if (Model.UserProfile is not null) { <span>Nombre: @Model.UserProfile.FullName</span><span>Teléfono: @Model.UserProfile.PhoneNumber</span> } else { <span>Perfil incompleto</span> }</div><span class="request-status status-@Model.Status.ToString().ToLowerInvariant()">@Model.Status</span></div>
+    <div class="rental-admin-main"><div><strong>@Model.Tool.Name</strong><span>Usuario: @Model.User.Email</span>@if (Model.UserProfile is not null) { <span>Nombre: @Model.UserProfile.FullName</span><span>Teléfono: @Model.UserProfile.PhoneNumber</span> } else { <span>Perfil incompleto</span> }</div><span class="request-status status-@Model.Status.ToString().ToLowerInvariant()">@statusLabel</span></div>
     @if (overdue) { <div class="overdue-warning">⚠ Alquiler vencido: debía devolverse el @Model.ReturnAt.ToString("dd/MM/yyyy")</div> }
     <div class="rental-details"><span><b>Cantidad</b>@Model.Quantity</span><span><b>Retiro</b>@Model.PickupAt.ToString("dd/MM/yyyy")</span><span><b>Devolución</b>@Model.ReturnAt.ToString("dd/MM/yyyy")</span><span><b>Total</b>$@Model.EstimatedTotal.ToString("N0")</span></div>
     <div class="rental-actions">@if (Model.Status == EcommerceRentTools.Models.RentalRequestStatus.Pending) { <form method="post"><input type="hidden" name="id" value="@Model.Id" /><button name="action" value="Approved" class="btn btn-primary">Aceptar</button><button name="action" value="Rejected" class="btn btn-outline-danger">Rechazar</button></form> } else if (Model.Status == EcommerceRentTools.Models.RentalRequestStatus.Approved) { <form method="post"><input type="hidden" name="id" value="@Model.Id" /><button name="action" value="Returned" class="btn btn-primary">Marcar devuelta</button><button name="action" value="Cancelled" class="btn btn-outline-danger">Cancelar</button></form> }</div>
