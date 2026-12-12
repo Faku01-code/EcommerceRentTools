@@ -3,7 +3,7 @@ using EcommerceRentTools.Infrastructure;
 using EcommerceRentTools.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+// bluehost
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
     Args = args,
